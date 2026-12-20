@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>育人为本 · 武侯高中男生宿舍</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <div id="film"></div>
+    <header class="ui">
+      <i>武<br />侯</i>
+      <div>
+        <h1>育人为本</h1>
+        <small>武侯高中 · 男生宿舍楼</small>
+      </div>
+    </header>
+    <div id="tools" class="ui">
+      <button id="planBtn" title="一楼导览 (M)" aria-label="一楼导览">
+        <svg viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15M16 6v15" /></svg>
+      </button>
+      <select id="quality" aria-label="画质">
+        <option value="auto">自动画质 ▾</option>
+        <option value="low">流畅 ▾</option>
+        <option value="high">高清 ▾</option>
+      </select>
+      <button id="light" title="提亮场景 (L)" aria-label="切换亮度">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.4" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </svg>
+      </button>
+      <button id="full" title="全屏 (F)" aria-label="切换全屏">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg>
+      </button>
+      <button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 12Q12-3 22 12Q12 27 2 12Z" />
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M3 3l18 18" />
+        </svg>
+      </button>
+    </div>
+    <div id="hint" class="ui"></div>
+    <footer class="ui">
+      <nav id="views"></nav>
+      <button id="walk">
+        <svg viewBox="0 0 24 24">
+          <circle cx="14" cy="4" r="2.2" />
+          <path d="M4 15l3-6 5-2 4 5 5 1M12 7l-2 8-6 7m6-8 5 2 2 7" /></svg
+        ><span id="walkLabel">实地探索</span>
+      </button>
+    </footer>
+    <button id="restore" title="显示界面">◉</button>
+    <div id="aim"></div>
+    <div id="msg" hidden></div>
+    <div id="move"><span></span></div>
+    <button id="action">开关门</button>
+
+    <dialog id="map">
+      <button id="closeMap" aria-label="关闭平面图">×</button>
+      <h2>一楼导览</h2>
+      <p>北侧双号 · 南侧单号　点击房间进入预览</p>
+      <div id="mapArea"><div id="plan"></div></div>
+      <div id="mapMark">↑ 正门</div>
+    </dialog>
+
+    <dialog id="mission">
+      <form id="taskForm">
+        <h2>宿舍任务栏</h2>
+        <p>勾选已完成的任务，留空可删除该行。每条最多 22 字。</p>
+        <div id="taskRows"></div>
+        <div>
+          <button type="button" id="cancelTasks">取消</button
+          ><button type="submit" id="writeTasks">写回黑板</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="wait">武侯高中 · 正在载入</div>
+    <script>
+      window.onerror = function (msg) {
+        document.getElementById("wait").textContent = "加载失败，请检查浏览器 WebGL 支持。 " + msg;
+      };
+    </script>
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/OrbitControls.js"></script>
+    <script src="src/textures.js"></script>
+    <script src="src/geometry.js"></script>
+    <script src="src/lighting.js"></script>
+    <script src="src/furniture.js"></script>
+    <script src="src/building.js"></script>
+    <script src="src/facilities.js"></script>
+    <script src="src/campus.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
