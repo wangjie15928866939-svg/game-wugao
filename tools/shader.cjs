@@ -1,0 +1,22 @@
+const fs=require('fs'),path=require('path')
+const src=path.resolve(__dirname,'../../qinshi/开发')
+const html=fs.readFileSync(path.join(src,fs.readdirSync(src).find(x=>x.endsWith('html'))),'utf8')
+const frag=html.slice(html.indexOf('float sat(float x)'),html.indexOf('gl_FragColor=vec4(haze(outC'))
+ .replace(/;\s*\x60;\s*const frag=header\+\x60\s*void main\(\)\{/,';\nvoid fragment(){')
+ .replace(/\x60;\s*const frag=header\+\x60\s*void main\(\)\{/,'void fragment(){')
+ .replace('void fragment(){','void fragment(){\n vec3 P=world_pos; vec3 N=world_normal; vec3 C=COLOR.rgb; vec3 B=vec3(COLOR.a*255.0-32.0, UV2); vec2 U=UV;')
+ .replace(/if\(hasReflection[^}]+}/,'')
+ .replaceAll('cameraPosition','CAMERA_POSITION_WORLD')
+ .replaceAll('texture2D','texture')
+ .replace('power=1.6;fall=.094','power=0.96;fall=.115')
+ .replace('outC=(base*L*ao+spec)*boost;', 'outC=(base*L*ao+spec)*boost;\n if(zone==1.0 && abs(x)<3.6 && P.z< -1.12)outC*=0.68;')
+ .replace('texture(letters,U)','texture(letters,vec2(U.x,1.0-U.y))')
+ .replace('texture(atlas,(tile+.004+fract(t)*.992)*.25)','texture(atlas,vec2(0.,1.)+vec2(1.,-1.)*(tile+.004+fract(t)*.992)*.25)')
+ .replace('#ifdef PRINT','if (is_label) {').replace('#else','} else {').replace('#endif','}')
+ .replace(/\b(\d+)\.(?![\d\w])/g,'$1.0')
+const pre='shader_type spatial;\nrender_mode unshaded, cull_back;\nuniform sampler2D atlas : filter_linear_mipmap;\nuniform sampler2D letters : filter_linear;\nuniform bool is_label=false;\nuniform float boost=1.18;\nvarying vec3 world_pos;\nvarying vec3 world_normal;\nvoid vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; world_normal=mat3(MODEL_MATRIX)*NORMAL;}\n'
+const shader=pre.replace('varying vec3 world_pos;', 'uniform float height_offset=0.0;\nuniform vec3 building_origin=vec3(0.0);\nvarying vec3 world_pos;')
+ +frag.replace(/( float t=floor\(B\.x[^\n]+)\n( vec3 D=CAMERA_POSITION_WORLD[^\n]+)/,
+ '$2\n P-=building_origin+vec3(0.0,height_offset,0.0);\n$1')
+ +' if(zone>0.5 && t!=-5.0)outC=min(outC,vec3(0.72))+0.26*(1.0-exp(-max(outC-vec3(0.72),vec3(0.0))*2.9));\n ALBEDO=haze(outC,mist);\n}\n'
+fs.writeFileSync(path.resolve(__dirname,'../world/night.gdshader'),shader)

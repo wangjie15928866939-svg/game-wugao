@@ -5,3 +5,5 @@
 /发行/
 /*.log
 /*.lnk
+/net/node.exe
+/net/cloudflared.exe
