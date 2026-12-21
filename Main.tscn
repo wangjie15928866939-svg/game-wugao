@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://qocr4kpf0j2l"]
+
+[ext_resource type="Script" path="res://main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://world/Dormitory.scn" id="2"]
+[ext_resource type="Script" path="res://board.gd" id="3"]
+
+[node name="Night" type="Node3D" unique_id=1884268368]
+script = ExtResource("1")
+
+[node name="Dormitory" parent="." unique_id=888689063 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43767357, 0.64416045, -5.658042)
+
+[node name="TaskBoard" type="Node3D" parent="Dormitory"]
+position = Vector3(-3.412, 1.64, 4.42)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("3")
+
+[node name="Eyes" type="Camera3D" parent="." unique_id=766480857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+current = true
+fov = 74.0
+near = 0.045
+far = 180.0
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=605099975]

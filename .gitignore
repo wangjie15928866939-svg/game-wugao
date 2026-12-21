@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/world/map.bin
+/发行/
+/*.log
+/*.lnk
